@@ -3,10 +3,9 @@
 import random
 import sqlite3
 from contextlib import closing
-from datetime import datetime
 
 from ledger import snapshot
-from main import HERE, MSK, SCHEMA, import_events, read_events
+from main import HERE, SCHEMA, import_events, read_events
 
 SAMPLE = HERE / "events.jsonl"
 SAMPLE_DAY = "2026-12-20"
@@ -52,6 +51,5 @@ def verify(day=SAMPLE_DAY, path=SAMPLE):
 
     return {
         **original, "checks": checks, "expected": expected, "sample": sample,
-        "verified_at": datetime.now(MSK).isoformat(timespec="seconds"),
         "events": [dict(event, inserted=flag) for event, flag in zip(events, receipts)],
     }
